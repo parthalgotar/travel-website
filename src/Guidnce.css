@@ -1,0 +1,36 @@
+.read{
+    color: rgb(14 165 233 );
+}
+.opop{
+   
+
+    border:2px solid transparent;
+    border-radius:50px;
+
+    background:white;
+    color:black;
+
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+
+    transition:.5s;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.1);
+}
+
+.opop:hover{
+    transform:translateY(-6px) scale(1.05);
+
+    color:white;
+
+    background:linear-gradient(
+    135deg,
+    #6dbebfdc,
+    #3b383aa1
+    );
+
+    box-shadow:
+    0 15px 40px black;
+}

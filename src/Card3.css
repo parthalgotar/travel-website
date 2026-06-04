@@ -1,0 +1,109 @@
+.ptpt{
+   
+    border-radius:25px;
+    overflow:hidden;
+    position:relative;
+    cursor:pointer;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    /* Glass effect */
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+
+    /* 3D */
+    transform-style:preserve-3d;
+    
+    /* Border glow */
+    border:1px solid rgba(255,255,255,0.15);
+
+    /* Shadow */
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.5),
+    inset 0 0 20px rgba(255,255,255,.05);
+
+    transition:all .7s cubic-bezier(.175,.885,.32,1.275);
+}
+
+/* Image */
+.ptpt img{
+   
+    object-fit:cover;
+    transition:all .7s ease;
+}
+
+/* Animated gradient border */
+.ptpt::before{
+    content:"";
+    position:absolute;
+    top:-50%;
+    left:-50%;
+    width:200%;
+    height:200%;
+
+    background:linear-gradient(
+    45deg,
+    transparent,
+    rgba(0,255,255,.5),
+    rgba(255,0,255,.6),
+    rgba(0,255,100,.6),
+    transparent
+    );
+
+    transform:rotate(0deg);
+    animation:spin 6s linear infinite;
+    opacity:0;
+    transition:.7s;
+}
+
+/* Shine effect */
+.ptpt::after{
+    content:"";
+    position:absolute;
+    top:-100%;
+    left:-100%;
+    width:60%;
+    height:250%;
+    
+    background:rgba(255,255,255,.25);
+
+    transform:rotate(25deg);
+    transition:.7s;
+}
+
+/* Hover */
+.ptpt:hover{
+    transform:
+    perspective(1000px)
+    rotateY(20deg)
+    rotateX(10deg)
+    translateY(-20px)
+    scale(1.05);
+
+    box-shadow:
+    0 30px 60px rgba(0,255,255,.4),
+    0 0 70px rgba(255,0,255,.4),
+    0 0 100px rgba(0,255,255,.3);
+}
+
+.ptpt:hover img{
+    transform:scale(1.2) rotate(2deg);
+    filter:brightness(1.2) contrast(1.1);
+}
+
+.ptpt:hover::before{
+    opacity:1;
+}
+
+.ptpt:hover::after{
+    left:150%;
+}
+
+/* Animation */
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}

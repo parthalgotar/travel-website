@@ -1,0 +1,108 @@
+.ptpn{
+    
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    cursor:pointer;
+
+    transform-style:preserve-3d;
+    perspective:1800px;
+    
+    transition:.8s;
+    
+    animation:cardMove 6s ease-in-out infinite;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.5);
+}
+
+.ptpn img{
+    
+    object-fit:cover;
+
+    transform-style:preserve-3d;
+
+    animation:imgZoom 6s ease-in-out infinite;
+
+    transition:1s;
+}
+
+/* Light overlay */
+.ptpn::before{
+    content:"";
+    position:absolute;
+    inset:0;
+
+    background:linear-gradient(
+        45deg,
+        transparent,
+        rgba(255,255,255,.2),
+        transparent
+    );
+
+    opacity:0;
+
+    transition:1s;
+}
+
+.ptpn:hover{
+    transform:
+    perspective(1800px)
+    rotateY(-20deg)
+    rotateX(15deg)
+    scale(1.05);
+}
+
+.ptpn:hover::before{
+    opacity:1;
+}
+
+@keyframes cardMove{
+
+0%{
+transform:rotateY(0deg);
+}
+
+25%{
+transform:rotateY(10deg)
+rotateX(5deg);
+}
+
+50%{
+transform:rotateY(0deg);
+}
+
+75%{
+transform:rotateY(-10deg)
+rotateX(-5deg);
+}
+
+100%{
+transform:rotateY(0deg);
+}
+
+}
+
+@keyframes imgZoom{
+
+0%{
+transform:scale(1);
+}
+
+25%{
+transform:scale(1.15);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+75%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}

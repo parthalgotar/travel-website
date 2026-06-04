@@ -1,0 +1,132 @@
+
+.part{
+
+   transition:  transform 2s;
+   box-shadow: 5px 5px 10px black;
+   
+    
+   
+
+ }  
+ .part:hover{
+    transform: scale(1.05);
+    box-shadow: x-axis y-axis blur spread color;
+}  
+/* .part{
+   
+    
+    background:#111;
+    color:white;
+    border-radius:30px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+
+    transition:0.8s cubic-bezier(.175,.885,.32,1.4);
+
+    box-shadow:
+    0 25px 60px rgba(0,0,0,.25);
+} */
+
+/* moving glow layer */
+.part::before{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+
+    background:conic-gradient(
+        #00f7ff,
+        #7b2ff7,
+        #ff0080,
+        #00f7ff
+    );
+
+    top:-50%;
+    left:-30%;
+
+    filter:blur(30px);
+    opacity:.8;
+
+    transition:0.8s;
+}
+
+/* shadow layer */
+.part::after{
+    content:"";
+    position:absolute;
+    width:80%;
+    height:30px;
+    bottom:-20px;
+    left:10%;
+
+    background:black;
+    filter:blur(25px);
+    z-index:-1;
+
+    transition:0.8s;
+}
+
+/* .part:hover{
+    transform:
+    perspective(1000px)
+    scale(1.08)
+    rotateX(12deg)
+    rotateY(-12deg)
+    translateY(-15px);
+} */
+
+.part:hover::before{
+    transform:
+    rotate(180deg)
+    scale(1.5);
+}
+
+.part:hover::after{
+    transform:scale(1.3);
+}
+
+
+
+
+.part{
+    position:relative;
+    overflow:hidden;
+    border-radius:20px;
+}
+
+.part{
+    position:absolute;
+    top:30px;
+    
+    
+    color:white;
+    z-index:2;
+
+    transition:all .6s cubic-bezier(.17,.67,.3,1.3);
+}
+
+.part:hover .content{
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+    text-align:center;
+}
+
+.part h1{
+    font-size:30px;
+    font-weight:bold;
+    margin:0;
+}
+
+.part p{
+    font-size:22px;
+}
+
+.card{
+    position:relative;
+    overflow:hidden; /* important */
+}
+
