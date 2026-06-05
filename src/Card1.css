@@ -34,7 +34,7 @@
     position:absolute;
     width:250px;
     height:250px;
-    border-radius:50%;
+    border-radius:20%;
 
     background:conic-gradient(
         #00f7ff,

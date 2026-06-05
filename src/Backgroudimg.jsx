@@ -8,8 +8,6 @@ const Backgroudimg = () => {
         <div >
             <video src={video} controls autoPlay muted loop className='back-img'></video>
         </div>
-        
-  
     </div>
   )
 }
